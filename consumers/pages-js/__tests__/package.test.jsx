@@ -2,13 +2,37 @@ import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TablePagination, ThemeProvider, createTheme } from "@mui/material";
-import { ButtonContained, ButtonOutlined, TablePaginationActions } from "@mks-ui/core";
+import {
+  AccordionDefault,
+  AlertInfo,
+  AlertWarning,
+  ButtonContained,
+  ButtonOutlined,
+  CardDefault,
+  CheckboxDefault,
+  SwitchDefault,
+  TablePaginationActions,
+  createMksTheme,
+} from "@mks-ui/core";
 
 describe("@mks-ui/core in a CommonJS Jest environment", () => {
   it("resolves the package to its CommonJS build", () => {
     expect(require.resolve("@mks-ui/core")).toMatch(/dist[\\/]index\.cjs$/);
     const cjs = require("@mks-ui/core");
-    expect(Object.keys(cjs).sort()).toEqual(["ButtonContained", "ButtonOutlined", "TablePaginationActions"]);
+    expect(Object.keys(cjs).sort()).toEqual([
+      "AccordionDefault",
+      "AlertInfo",
+      "AlertWarning",
+      "ButtonContained",
+      "ButtonOutlined",
+      "CardDefault",
+      "CheckboxDefault",
+      "SwitchDefault",
+      "TablePaginationActions",
+      "createMksTheme",
+      "mksBrandColors",
+      "mksThemeOptions",
+    ]);
   });
 
   it("renders the buttons and handles clicks", async () => {
@@ -34,7 +58,41 @@ describe("@mks-ui/core in a CommonJS Jest environment", () => {
         <ButtonContained>Tema</ButtonContained>
       </ThemeProvider>,
     );
-    expect(screen.getByRole("button", { name: "Tema" })).toHaveStyle({ backgroundColor: "#7B1FA2" });
+    // MUI 9 paints contained buttons through --variant-containedBg, which jsdom cannot
+    // resolve. Check the theme value is defined and the package does not override it.
+    const css = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .map((rule) => rule.cssText)
+      .join("\n");
+    expect(css.toLowerCase()).toMatch(/--variant-containedbg:\s*#7b1fa2/);
+    expect(screen.getByRole("button", { name: "Tema" })).toHaveStyle({ color: "#FFFFFF" });
+  });
+
+  it("builds the MKS theme from the CommonJS build", () => {
+    const theme = createMksTheme();
+    expect(theme.palette.primary.main).toBe("#00529C");
+    expect(theme.typography.fontFamily).toBe("BRIDigitalText, sans-serif");
+    expect(theme.components.MuiButton.styleOverrides.root).toMatchObject({ textTransform: "none" });
+  });
+
+  it("renders the other components from the CommonJS build", async () => {
+    const onChange = jest.fn();
+    render(
+      <>
+        <AccordionDefault title="Informasi" defaultExpanded>Isi</AccordionDefault>
+        <AlertInfo title="Info">Pesan</AlertInfo>
+        <AlertWarning>Peringatan</AlertWarning>
+        <CardDefault>Kartu</CardDefault>
+        <CheckboxDefault slotProps={{ input: { "aria-label": "Pilih" } }} onChange={onChange} />
+        <SwitchDefault slotProps={{ input: { "aria-label": "Aktif" } }} />
+      </>,
+    );
+    expect(screen.getByText("Isi")).toBeVisible();
+    expect(screen.getByText("Pesan")).toBeInTheDocument();
+    expect(screen.getByText("Kartu")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Pilih" }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("switch", { name: "Aktif" })).not.toBeChecked();
   });
 
   it("drives MUI TablePagination with the standard (event, page) callback", async () => {

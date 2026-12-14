@@ -1,48 +1,56 @@
 # Current Task Handoff
-
 ## Current State
-
-The micro-component library has already been created as a private TypeScript
-package at `mks-ui/`. It is a proof of concept for `@npm-scope/mks-ui`; the
-scope is a placeholder and the package must remain private until publishing is
-approved.
-
+`@mks-ui/core` is a private TypeScript POC at `mks-ui/`, intended as the design
+system for `mks_webapp`. It was aligned with the webapp toolchain on 2026-12-14.
 ## Completed
-
-- Library build and packaging are configured with tsdown for both ESM and CJS
-  output, plus declaration files and a restricted publish configuration.
-- The initial public components are implemented and exported:
-  `ButtonContained`, `ButtonOutlined`, and `TablePaginationActions`.
-- Component tests use Vitest, while `type-tests/contracts.tsx` guards the
-  public TypeScript contract.
-- Distribution checks validate client directives, external dependencies,
-  package contents, type resolution, and publishability.
-- A packed tarball exists in `artifacts/`; both consumer applications install
-  it through a local `file:` dependency.
-- Compatibility consumers are present for React 18/Next.js Pages Router
-  (`consumers/pages-js/`) and React 19/Next.js App Router
-  (`consumers/app-ts/`). A Playwright browser-check utility is available in
-  `tools/`.
-
+- Toolchain aligned with `mks_webapp`: Node 24, React 19.3.1, MUI 9.5.0,
+  Emotion 11.14, `@types/react` 19.3.0. Peer range is `react`/`react-dom` ^19.3.1
+  and `@mui/material` ^9.5.0.
+- Consumers aligned: Next 16.4.6 (webpack), Jest 30.5.2, pnpm 9.15.9,
+  `engine-strict` with Node 24. `pages-js` and `app-ts` both run React 19.3.1.
+- MUI 9 migrations: `inputProps` -> `slotProps.input`, `Stack` system props -> `sx`,
+  Switch role is `switch`, and button theme-fallback tests read `--variant-containedBg`.
+- Components aligned with the webapp: accordion (details `px: 3`, white divider,
+  Material expand icon, icon wrapper), checkbox (exact check path), switch (thumb
+  transition, dark mode), card (`text-sm` body wrapper). Button colors and shadows
+  were verified against `Shadows.jsx` and the theme `MuiButton` overrides.
+- Components: `ButtonContained`, `ButtonOutlined`, `TablePaginationActions`,
+  `CardDefault`, `SwitchDefault`, `AccordionDefault`, `AlertInfo`, `AlertWarning`,
+  `CheckboxDefault`.
+- Verified on 2026-12-14: `npm run verify` passes (62 tests, build, publint, attw,
+  pack audit). `pages-js`: 5 Jest tests pass and `next build` works. `app-ts`:
+  typecheck and `next build` pass. `tools/browser-check.mjs`: 31/31 on both consumers.
+- Theme (2026-12-14): `createMksTheme()` and `mksThemeOptions` in `mks-ui/src/theme/`
+  copy the webapp's light theme. The webapp never calls `setDarkMode`, so there is no dark
+  variant and the Storybook light/dark toggle was removed. Storybook preview uses the theme,
+  the `BRIDigitalText` font (`npm run storybook:fonts`, git-ignored) and the webapp's
+  `* { margin: 0; padding: 0 }` base reset. `tools/compare-webapp-theme.mjs` diffs the
+  package theme against the webapp's own theme files (needs `npm run build` first).
+- MUI 9 finding: `MuiButton` color-variant overrides (`outlinedPrimary`, ...) and `MuiAlert`
+  `standardInfo`-style overrides are no longer applied, so they are dead in the webapp and
+  left out of the package. `ButtonOutlined` without `colorType` now uses MUI's own hover,
+  which is what the webapp renders on MUI 9.
+- `CardDefault` gets padding and width from the theme's `MuiCard` override, so it only looks
+  like the webapp under `createMksTheme()`.
 ## Constraints and Decisions
-
 - Use MUI `sx`; do not add global CSS or Tailwind.
-- Keep component modules marked with `"use client"`, but do not add that
-  directive to barrel files.
+- Keep component modules marked with `"use client"`, but not barrel files.
 - Preserve explicit `.js` source import extensions and `import type` usage.
-- Maintain React 18/19 and MUI 5.14+ peer compatibility. See `CLAUDE.md` for
-  complete architecture and packaging invariants.
-
+- Contracts that intentionally differ from the webapp are listed in `CLAUDE.md`.
 ## Unfinished Work
-
-No additional component migration is currently specified. The package remains
-a private POC and has not been approved for publication. Current verification
-results are not recorded in this handoff, so they should be confirmed before
-any release-oriented or compatibility-sensitive change.
-
+- Nothing in `mks_webapp` uses the package yet. Switching call sites needs adapters
+  for the contract differences above.
+- Storybook phase 1 is done (Docs template, Foundations pages, per-variant stories). Still open:
+  the Icons foundation page (needs a decision on shipping the 63 generic webapp icons in the package,
+  given the 60 KB dist cap and the business-term audit), the version dropdown (needs per-version deploys),
+  and the remaining webapp atoms and presentational molecules.
+- Component Docs pages describe behavior and migration only. Usage guidelines (when to use which
+  variant) need input from the design team.
+- Not ported: `filter-accordion*`, other card variants, button variants
+  (`default`, `hover`, `text-only`, ...), and the `Paper` `backgroundImage: none`
+  theme override.
+- The browser check does not cover accordion, alert, card, checkbox or switch.
+- Changes are uncommitted. `npm audit` reports 13 vulnerabilities in dev dependencies.
 ## Recommended Next Task
-
-Run the existing validation matrix without changing implementation: execute
-`npm run verify` in `mks-ui/`, then validate both consumer applications against
-the packed tarball. Record any failures before deciding whether to add another
-component or prepare the package for approval.
+Pick one webapp call site per component, replace it with `@mks-ui/core`, and compare
+it in the browser against the original before migrating more.

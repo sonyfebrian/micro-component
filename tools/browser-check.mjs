@@ -76,7 +76,13 @@ for (const [testId, rgb] of [
   // Without colorType the original used MUI's default outlined border: primary at 50% alpha.
   const expectedBorder = testId === "outlined-theme" ? rgb.replace("rgb(", "rgba(").replace(")", ", 0.5)") : rgb;
   check(`${testId} idle text and border`, idle.color === rgb && idle.borderTopColor === expectedBorder, JSON.stringify(idle));
-  check(`${testId} hover readable (white on fill)`, hover.color === "rgb(255, 255, 255)" && hover.backgroundColor === rgb, JSON.stringify(hover));
+  if (testId === "outlined-theme") {
+    // No colorType: MUI 9 ignores the theme's outlinedPrimary override, so MUI's own hover applies
+    // (primary text on a faint primary tint), as in mks_webapp.
+    check(`${testId} hover keeps MUI default (no solid fill)`, hover.color === rgb && hover.backgroundColor !== rgb, JSON.stringify(hover));
+  } else {
+    check(`${testId} hover readable (white on fill)`, hover.color === "rgb(255, 255, 255)" && hover.backgroundColor === rgb, JSON.stringify(hover));
+  }
 }
 
 const next = page.getByRole("button", { name: "Halaman Berikutnya" });
