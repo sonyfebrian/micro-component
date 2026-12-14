@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ButtonContained, ButtonOutlined } from "../index.js";
 
 const meta = {
-  title: "Welcome / Overview",
+  title: "Introduction/Welcome",
   tags: ["!autodocs"],
   parameters: {
     controls: { disable: true },
@@ -29,7 +29,7 @@ export const Introduction: Story = {
         }}
       >
         <Stack spacing={4} sx={{ p: { xs: 3, sm: 6 } }}>
-          <Stack direction="row" spacing={1} alignItems="center">
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <Chip label="v0.1.0" color="primary" size="small" />
             <Typography variant="overline" color="text.secondary">React + Material UI</Typography>
           </Stack>
@@ -38,7 +38,7 @@ export const Introduction: Story = {
               MKS UI
             </Typography>
             <Typography variant="h6" color="text.secondary" sx={{ mt: 1, maxWidth: 560, fontWeight: 400 }}>
-              A focused set of reliable interface primitives, ready for React 18 and 19 applications.
+              A focused set of reliable interface primitives, ready for React 19 applications.
             </Typography>
           </Box>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>

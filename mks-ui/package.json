@@ -36,7 +36,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24 <25"
   },
   "scripts": {
     "clean": "node scripts/clean.mjs",
@@ -45,6 +45,7 @@
     "test": "vitest run",
     "build": "tsdown",
     "storybook": "storybook dev -p 6006",
+    "storybook:fonts": "node scripts/copy-storybook-fonts.mjs",
     "build-storybook": "storybook build",
     "check:dist": "node scripts/check-use-client.mjs && node scripts/check-externals.mjs",
     "check:publint": "publint --strict",
@@ -54,10 +55,10 @@
     "prepublishOnly": "npm run verify"
   },
   "peerDependencies": {
-    "@mui/material": "^5.14.0",
-    "@types/react": "^18.0.0 || ^19.0.0",
-    "react": "^18.2.0 || ^19.0.0",
-    "react-dom": "^18.2.0 || ^19.0.0"
+    "@mui/material": "^9.5.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@types/react": {
@@ -69,20 +70,21 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@eslint/js": "10.0.1",
-    "@mui/material": "5.18.0",
+    "@mui/material": "9.5.0",
     "@storybook/addon-a11y": "^10.6.1",
+    "@storybook/addon-docs": "^10.6.1",
     "@storybook/react-vite": "^10.6.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.7",
-    "@types/react": "18.3.31",
-    "@types/react-dom": "18.3.7",
+    "@testing-library/user-event": "14.6.8",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "eslint": "10.12.0",
     "jsdom": "27.4.0",
     "publint": "0.3.25",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsdown": "0.23.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.71.1",

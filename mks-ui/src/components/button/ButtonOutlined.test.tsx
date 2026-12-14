@@ -62,18 +62,16 @@ describe("ButtonOutlined", () => {
     });
   });
 
-  it("uses the theme primary color for the hover fill when colorType is omitted", () => {
+  it("sets no hover colors when colorType is omitted, as in mks_webapp on MUI 9", () => {
     render(
       <ThemeProvider theme={createTheme({ palette: { primary: { main: "#7B1FA2" } } })}>
         <ButtonOutlined>Kembali</ButtonOutlined>
       </ThemeProvider>,
     );
-    expect(effectiveStyles(screen.getByRole("button"), ":hover")).toMatchObject({
-      "background-color": "#7B1FA2",
-      color: "#FFFFFF",
-    });
+    const hover = effectiveStyles(screen.getByRole("button"), ":hover");
+    expect(hover).not.toHaveProperty("background-color");
+    expect(hover).not.toHaveProperty("color");
   });
-
   it("passes className through without adding Tailwind classes", () => {
     render(<ButtonOutlined className="w-full mb-4">Kembali</ButtonOutlined>);
     const button = screen.getByRole("button");

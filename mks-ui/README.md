@@ -9,10 +9,15 @@ Reusable Material UI components for React applications.
 | `ButtonContained` | Filled MUI `Button` with MKS brand colors |
 | `ButtonOutlined` | Outlined MUI `Button` with MKS brand colors |
 | `TablePaginationActions` | Previous/next actions for MUI `TablePagination` |
+| `CardDefault` | MUI Card with MKS radius and elevation |
+| `SwitchDefault` | Compact MUI Switch with MKS styling |
+| `AccordionDefault` | MUI Accordion with MKS summary styling |
+| `AlertInfo` / `AlertWarning` | MUI alerts with MKS information and warning treatments |
+| `CheckboxDefault` | MUI Checkbox with MKS rounded icons |
 
 ## Install
 
-Peer dependencies: `react` and `react-dom` 18.2+ or 19, `@mui/material` 5.14+, and
+Peer dependencies: `react` and `react-dom` 19.3.1+, `@mui/material` 9.5+, and
 the Emotion packages that MUI requires.
 
 ```bash
@@ -36,6 +41,12 @@ import { TablePagination } from "@mui/material";
   onPageChange={(event, nextPageIndex) => setPageIndex(nextPageIndex)}
   ActionsComponent={TablePaginationActions}
 />
+
+<CardDefault sx={{ p: 2 }}>Ringkasan</CardDefault>
+<SwitchDefault defaultChecked label="Aktif" />
+<AccordionDefault title="Informasi">Konten</AccordionDefault>
+<AlertInfo title="Informasi">Perubahan tersimpan.</AlertInfo>
+<CheckboxDefault defaultChecked slotProps={{ input: { "aria-label": "Pilih" } }} />
 ```
 
 ### Button props
@@ -46,8 +57,8 @@ Both buttons accept every MUI `Button` prop except `variant`, plus:
 |---|---|---|
 | `colorType` | `"primary" \| "secondary"` | `"primary" \| "secondary" \| "default" \| "danger"` |
 
-When `colorType` is omitted, the colors fall back to the MUI theme's primary
-color. `sx` accepts objects, functions and arrays, and always overrides the
+When `colorType` is omitted, `ButtonContained` falls back to the MUI theme's primary
+color and `ButtonOutlined` uses MUI's own outlined colors. `sx` accepts objects, functions and arrays, and always overrides the
 package's base styles. Refs are forwarded to the `<button>` element.
 
 ### Pagination callback
@@ -58,6 +69,18 @@ in Indonesian ("Halaman Sebelumnya" / "Halaman Berikutnya").
 
 Earlier integrations that use a one-argument `onPageChange(page)` callback
 need an adapter when adopting this package.
+
+### Card, switch and accordion props
+
+`CardDefault` accepts all MUI `Card` props. `SwitchDefault` accepts all MUI
+`Switch` props, plus `label`; the legacy `status` and `isDisabled` aliases are
+also supported. `AccordionDefault` accepts MUI `Accordion` props plus `title`,
+optional `icon`, `expandIcon`, `summarySx`, and `detailsSx`.
+
+`AlertInfo` and `AlertWarning` accept MUI `Alert` props except `severity`; both
+add an optional `title` and a `color` prop for the background. `CheckboxDefault`
+accepts all MUI `Checkbox` props and uses the package's rounded icons unless
+the consumer provides `icon` or `checkedIcon`.
 
 ## Styling
 
@@ -75,19 +98,44 @@ need an adapter when adopting this package.
   provider in the consumer for server-rendered styles.
 
 ## Storybook
+Browse the components with the MKS theme. The sidebar has three groups:
 
-Explore the components, switch the preview between light and dark themes, and
-adjust button props with Controls:
+- **Introduction**: a welcome page.
+- **Foundations**: Colors, Typography, Shadow, Radius and Spacing, all read from the package tokens.
+- **Components**: one page per component with a description, live preview with code, the import line,
+  notes on behavior and on migrating from `mks_webapp`, a props table, and one story per variant.
 
 ```bash
+npm run storybook:fonts   # once: copies the brand font from ../../mks_webapp (git-ignored)
 npm run storybook
 ```
+Without the font, the preview falls back to `sans-serif`. Create a static Storybook
+site with `npm run build-storybook`.
 
-Create a static Storybook site with `npm run build-storybook`.
+## Theme
+`createMksTheme()` returns the MUI theme of the main app: palette, `BRIDigitalText`
+typography, 7px radius, shadows and component overrides. Pass extra `createTheme`
+options as arguments. `mksThemeOptions` holds the same values without component
+overrides, for apps that build their own theme. `mksBrandColors` holds the 23 Tailwind brand colors of the
+main app under their Tailwind names.
+```tsx
+import { ThemeProvider, CssBaseline } from "@mui/material";
+import { createMksTheme } from "@mks-ui/core";
+
+<ThemeProvider theme={createMksTheme()}>
+  <CssBaseline />
+  {children}
+</ThemeProvider>;
+```
+With the Next.js App Router, call `createMksTheme()` inside a `"use client"` module such as
+your providers file, because a theme object cannot be passed from a Server Component.
+The font itself is not part of the package; load `BRIDigitalText` in the app.
+`CardDefault` gets its padding and width from the theme's `MuiCard` override, so use
+this theme to get the same look as the main app.
 
 ## Development
 
-Requires Node 24.14.1 (see `.node-version`). Consumers can run on Node 18 or later.
+Requires Node 24 (see `.node-version`), the same major version as the main app.
 
 ```bash
 npm install

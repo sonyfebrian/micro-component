@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = join(root, "dist");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const peers = Object.keys(pkg.peerDependencies ?? {});
-const MAX_DIST_JS_BYTES = 40_000;
+const MAX_DIST_JS_BYTES = 60_000; // ESM + CJS together; 40_000 before the theme module was added
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {

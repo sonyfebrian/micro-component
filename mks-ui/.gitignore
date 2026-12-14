@@ -3,3 +3,6 @@ dist/
 storybook-static/
 *.tgz
 .npmrc
+# Brand font copied from mks_webapp for Storybook only (npm run storybook:fonts)
+.storybook/fonts/*
+!.storybook/fonts/.gitkeep

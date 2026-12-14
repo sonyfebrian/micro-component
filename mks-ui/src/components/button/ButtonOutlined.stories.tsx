@@ -1,35 +1,95 @@
-import { Stack, Typography } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ButtonOutlined } from "./ButtonOutlined.js";
 
 const meta = {
-  title: "Components / Buttons / Outlined",
+  title: "Components/Button/Outlined",
   component: ButtonOutlined,
   args: { children: "Kembali", colorType: "primary" },
   argTypes: {
-    colorType: { control: "select", options: ["primary", "secondary", "default", "danger"] },
-    children: { control: "text" },
+    colorType: {
+      control: "select",
+      options: ["primary", "secondary", "default", "danger"],
+      description: "Brand color for the text, border and hover fill. When omitted, MUI's own outlined colors are used.",
+      table: { type: { summary: '"primary" | "secondary" | "default" | "danger"' } },
+    },
+    children: { control: "text", description: "Button label." },
+    disabled: { control: "boolean", description: "Disables the button and applies the grey disabled style." },
+    fullWidth: { control: "boolean", description: "Stretches the button to the width of its container." },
+    size: { control: "select", options: ["small", "medium", "large"], description: "MUI button size." },
+    onClick: { action: "clicked", description: "Click handler." },
   },
-  parameters: { layout: "centered" },
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component:
+          "Outlined MUI `Button` with the MKS brand colors, for secondary actions. " +
+          "It accepts every MUI `Button` prop except `variant`.",
+      },
+    },
+    mks: {
+      heading: "Button: Outlined",
+      imports: ["ButtonOutlined"],
+      sections: [
+        {
+          title: "Color prop",
+          markdown: [
+            "Preset colors: `primary` (`#00529C`), `secondary` (`#ED6E12`), `default` (`#BDBDBD`) and `danger` (`#D64748`).",
+            "",
+            "The text and border use the color. On hover the button fills with the color and the text turns white.",
+            "Without `colorType` the package sets no colors, so MUI's own outlined style applies.",
+          ].join("\n"),
+        },
+        {
+          title: "Behavior",
+          markdown: [
+            "- `sx` can be an object, a function or an array, and always overrides the package styles.",
+            "- The ref is forwarded to the `<button>` element.",
+            "- Disabled buttons use a grey fill and `rgba(0, 0, 0, 0.26)` text.",
+          ].join("\n"),
+        },
+        {
+          title: "Migrating from mks_webapp",
+          markdown: [
+            "Same props as `atoms/buttons/outlined.jsx`. The package does not add the Tailwind",
+            "`cursor-pointer` class. On MUI 9 the webapp's `MuiButton` theme override for",
+            "`outlinedPrimary` no longer applies, so a button without `colorType` shows MUI's default hover in both.",
+          ].join("\n"),
+        },
+      ],
+    },
+  },
 } satisfies Meta<typeof ButtonOutlined>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Primary: Story = {};
 
-export const ActionStates: Story = {
-  parameters: { controls: { disable: true } },
-  render: () => (
-    <Stack spacing={2.5} alignItems="flex-start">
-      <Typography variant="overline" color="text.secondary">Secondary actions</Typography>
-      <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
-        <ButtonOutlined colorType="primary">Kembali</ButtonOutlined>
-        <ButtonOutlined colorType="secondary">Ubah</ButtonOutlined>
-        <ButtonOutlined colorType="default">Batal</ButtonOutlined>
-        <ButtonOutlined colorType="danger">Hapus</ButtonOutlined>
-        <ButtonOutlined disabled>Nonaktif</ButtonOutlined>
-      </Stack>
-    </Stack>
-  ),
+export const Secondary: Story = {
+  args: { colorType: "secondary", children: "Ubah" },
+};
+
+export const Default: Story = {
+  args: { colorType: "default", children: "Batal" },
+};
+
+export const Danger: Story = {
+  args: { colorType: "danger", children: "Hapus" },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, children: "Nonaktif" },
+};
+
+export const FullWidth: Story = {
+  args: { fullWidth: true, children: "Kembali" },
+  parameters: { layout: "padded" },
+};
+
+export const ThemeFallback: Story = {
+  args: { colorType: undefined, children: "Uses MUI outlined style" },
+  parameters: {
+    docs: { description: { story: "Without `colorType`, the package sets no colors and MUI's outlined style applies." } },
+  },
 };

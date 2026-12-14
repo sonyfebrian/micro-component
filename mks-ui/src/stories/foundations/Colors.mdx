@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { BrandColors, ThemePalette } from "./ColorSwatches";
+
+<Meta title="Foundations/Colors" tags={["!autodocs"]} />
+
+# Colors
+
+Two sets of colors exist in the main app. Click a swatch to copy its token.
+
+## Brand colors
+
+The Tailwind colors of `mks_webapp`, available in this package as `mksBrandColors`. The
+swatch shows the Tailwind class name; the key in `mksBrandColors` is the same name without
+the `bg-` prefix.
+
+```tsx
+import { mksBrandColors } from "@mks-ui/core";
+
+mksBrandColors.briBlue; // "#1177CB"
+```
+
+<BrandColors />
+
+## Theme palette
+
+The colors MUI components read through the theme. Use them with `createMksTheme()`
+and the `sx` prop, for example `sx={{ color: "primary.main" }}`.
+
+<ThemePalette />

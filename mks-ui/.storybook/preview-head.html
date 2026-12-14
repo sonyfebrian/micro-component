@@ -1,0 +1,24 @@
+<style>
+  /* Same as mks_webapp src/styles/globals.css. The font file is not part of the repo or
+     the npm package: run `npm run storybook:fonts` to copy it from mks_webapp. Without it
+     the preview falls back to sans-serif. */
+  @font-face {
+    font-family: "BRIDigitalText";
+    src: url("/fonts/BRIDigitalText-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* The webapp resets margins in the Tailwind base layer, so MUI's unlayered styles still win. */
+  @layer base {
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+  }
+  html {
+    position: relative;
+    min-height: 100%;
+  }
+</style>

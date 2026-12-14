@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TypographyScale } from "./TypographyScale";
+
+<Meta title="Foundations/Typography" tags={["!autodocs"]} />
+
+# Typography
+
+The MKS theme sets the font family to `BRIDigitalText, sans-serif` and defines the variants
+below. Each row shows font size / line height / font weight read from `createMksTheme()`.
+
+<TypographyScale />
+
+## Notes
+
+- The font is not part of this package. The main app declares only the **Regular (400)**
+  file in `globals.css`, so heavier weights such as 600 and 700 are synthesized by the browser.
+- The `button` variant is `capitalize` in the theme, but `ButtonContained` and `ButtonOutlined`
+  set `textTransform: none`, as the main app's `MuiButton` override does.
+- `caption`, `overline` and the other MUI variants keep their MUI defaults.

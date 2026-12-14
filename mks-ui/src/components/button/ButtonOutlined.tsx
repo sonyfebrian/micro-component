@@ -15,8 +15,8 @@ export type ButtonOutlinedColorType = "primary" | "secondary" | "default" | "dan
 
 export interface ButtonOutlinedProps extends Omit<ButtonProps, "variant"> {
   /**
-   * Brand color for text, border and hover fill. When omitted, the colors fall
-   * back to the MUI theme's primary color, as in mks_webapp.
+   * Brand color for text, border and hover fill. When omitted, MUI's own outlined
+   * colors are used, as in mks_webapp.
    */
   colorType?: ButtonOutlinedColorType;
 }
@@ -24,22 +24,17 @@ export interface ButtonOutlinedProps extends Omit<ButtonProps, "variant"> {
 function outlinedSx(colorType: ButtonOutlinedColorType | undefined): SxProps<Theme> {
   const color = colorType === undefined ? undefined : BUTTON_COLORS[colorType];
   const border = color === undefined ? {} : { border: `1px solid ${color}` };
-
-  // The white hover text and the theme-primary hover fill reproduce
-  // mks_webapp's theme override (MuiButton.styleOverrides.outlinedPrimary).
-  return (theme: Theme) => ({
+  // Without colorType nothing is set on hover, as in mks_webapp: MUI 9 no longer applies the
+  // theme's outlinedPrimary override, so MUI's own outlined hover is used.
+  const hover = color === undefined ? {} : { ...border, backgroundColor: color, color: WHITE };
+  return {
     ...baseButtonSx,
     ...(color === undefined ? {} : { color, ...border }),
-    "&:hover": {
-      ...border,
-      backgroundColor: color ?? theme.palette.primary.main,
-      color: WHITE,
-    },
+    "&:hover": hover,
     "&:active": { ...border },
     "&:disabled": disabledButtonSx,
-  });
+  };
 }
-
 /** Outlined MUI button with MKS brand colors. All other MUI Button props pass through. */
 export const ButtonOutlined = forwardRef<HTMLButtonElement, ButtonOutlinedProps>(
   function ButtonOutlined({ colorType, sx, ...rest }, ref) {

@@ -9,11 +9,23 @@ import type { TablePaginationProps } from "@mui/material";
 import {
   ButtonContained,
   ButtonOutlined,
+  CardDefault,
+  SwitchDefault,
+  AccordionDefault,
+  AlertInfo,
+  AlertWarning,
+  CheckboxDefault,
   TablePaginationActions,
 } from "../src/index.js";
 import type {
+  AccordionDefaultProps,
+  AlertInfoProps,
+  AlertWarningProps,
   ButtonContainedColorType,
   ButtonOutlinedColorType,
+  CardDefaultProps,
+  CheckboxDefaultProps,
+  SwitchDefaultProps,
   TablePaginationActionsProps,
 } from "../src/index.js";
 
@@ -31,6 +43,13 @@ export const valid = [
   <ButtonContained key="g" onClick={(event: MouseEvent<HTMLButtonElement>) => event.preventDefault()} />,
   <ButtonOutlined key="h" colorType="danger" size="small" aria-label="Hapus" />,
   <ButtonOutlined key="i" colorType="default" ref={ref} fullWidth />,
+  <CardDefault key="card" sx={{ p: 2 }}>Ringkasan</CardDefault>,
+  <SwitchDefault key="switch" defaultChecked label="Aktif" />,
+  <SwitchDefault key="switch-controlled" checked onChange={(_event, checked) => checked} />,
+  <AccordionDefault key="accordion" title="Informasi" defaultExpanded>Isi</AccordionDefault>,
+  <AlertInfo key="alert-info" title="Informasi">Isi</AlertInfo>,
+  <AlertWarning key="alert-warning" color="#fff">Isi</AlertWarning>,
+  <CheckboxDefault key="checkbox" defaultChecked slotProps={{ input: { "aria-label": "Pilih" } }} />,
   <TablePagination
     key="j"
     component="div"
@@ -48,6 +67,12 @@ export const outlinedColors: ButtonOutlinedColorType[] = ["primary", "secondary"
 
 // The package component must be assignable to MUI's ActionsComponent slot.
 export const actionsSlot: TablePaginationProps["ActionsComponent"] = TablePaginationActions;
+export const cardProps: CardDefaultProps = { variant: "outlined" };
+export const switchProps: SwitchDefaultProps = { status: true, isDisabled: false };
+export const accordionProps: AccordionDefaultProps = { title: "Informasi" };
+export const alertInfoProps: AlertInfoProps = { color: "#EAF5FF" };
+export const alertWarningProps: AlertWarningProps = { title: "Perhatian" };
+export const checkboxProps: CheckboxDefaultProps = { checked: true };
 
 // The derived props type must not collapse to `never` and must use MUI's callback contract.
 type OnPageChange = TablePaginationActionsProps["onPageChange"];

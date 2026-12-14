@@ -76,7 +76,12 @@ describe("ButtonContained", () => {
         <ButtonContained>Simpan</ButtonContained>
       </ThemeProvider>,
     );
-    expect(screen.getByRole("button")).toHaveStyle({ backgroundColor: "#7B1FA2", color: "#FFFFFF" });
+    const button = screen.getByRole("button");
+    // MUI 9 paints the contained background through --variant-containedBg, which
+    // jsdom cannot resolve. The package must not override it, and the theme must supply it.
+    expect(effectiveStyles(button)["background-color"]).toBe("var(--variant-containedBg)");
+    expect(cssRulesFor(button).toLowerCase()).toContain("--variant-containedbg:#7b1fa2");
+    expect(button).toHaveStyle({ color: "#FFFFFF" });
   });
 
   it("passes className through without adding Tailwind classes", () => {
