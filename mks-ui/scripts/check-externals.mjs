@@ -8,7 +8,10 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = join(root, "dist");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const peers = Object.keys(pkg.peerDependencies ?? {});
-const MAX_DIST_JS_BYTES = 60_000; // ESM + CJS together; 40_000 before the theme module was added
+// No single built file may be larger than this. Components are unbundled, one file each, so a file of this
+// size means a dependency was probably inlined. The marker scan below catches the same thing by name.
+// (A cap on the total stopped working once the package grew past 100 KB of ESM and CJS together.)
+const MAX_FILE_BYTES = 40_000;
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -28,7 +31,11 @@ for (const file of walk(distDir)) {
   if (!/\.(c?js|d\.c?ts)$/.test(file)) continue;
   const code = readFileSync(file, "utf8");
   const isJs = /\.c?js$/.test(file);
-  if (isJs) jsBytes += Buffer.byteLength(code);
+  if (isJs) {
+    const size = Buffer.byteLength(code);
+    jsBytes += size;
+    if (size > MAX_FILE_BYTES) errors.push(`${relative(root, file)} is ${size} bytes, above ${MAX_FILE_BYTES}; a dependency may be bundled`);
+  }
 
   for (const match of code.matchAll(SPECIFIER)) {
     const specifier = match[2];
@@ -54,7 +61,6 @@ for (const file of walk(distDir)) {
   }
 }
 
-if (jsBytes > MAX_DIST_JS_BYTES) errors.push(`dist JS is ${jsBytes} bytes, above ${MAX_DIST_JS_BYTES}; a dependency may be bundled`);
 
 if (errors.length > 0) {
   console.error(`check-externals: FAILED\n  ${errors.join("\n  ")}`);

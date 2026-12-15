@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { SwitchDefault } from "./SwitchDefault.js";
 
 const meta = {
   title: "Components/Switch",
   component: SwitchDefault,
-  args: { slotProps: { input: { "aria-label": "Aktif" } } },
+  args: { slotProps: { input: { "aria-label": "Aktif" } }, onChange: fn() },
   argTypes: {
     label: { control: "text", description: "Optional label shown beside the switch." },
     checked: { control: "boolean", description: "Controlled value. Omit it to leave the switch uncontrolled." },
@@ -13,7 +14,7 @@ const meta = {
     disabled: { control: "boolean" },
     status: { control: "boolean", description: "Legacy alias for `defaultChecked`.", table: { category: "legacy" } },
     isDisabled: { control: "boolean", description: "Legacy alias for `disabled`.", table: { category: "legacy" } },
-    onChange: { action: "changed", description: "MUI signature: `(event, checked)`." },
+    onChange: { control: false, description: "MUI signature: `(event, checked)`. Calls appear in the Actions panel." },
   },
   parameters: {
     layout: "centered",
@@ -46,7 +47,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ args, canvasElement }) => {
+    const toggle = within(canvasElement).getByRole("switch", { name: "Aktif" });
+    await expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+  },
+};
 
 export const Checked: Story = {
   args: { defaultChecked: true },

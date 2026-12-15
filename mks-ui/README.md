@@ -14,14 +14,23 @@ Reusable Material UI components for React applications.
 | `AccordionDefault` | MUI Accordion with MKS summary styling |
 | `AlertInfo` / `AlertWarning` | MUI alerts with MKS information and warning treatments |
 | `CheckboxDefault` | MUI Checkbox with MKS rounded icons |
+| `ButtonDefault` | Full-width `fill`, `outline` or `text` button in any color, with an optional popover |
+| `ButtonTextBorderless` | Borderless text button with MKS brand colors |
+| `ButtonLoading` | Full-width contained button with a loading state |
+| `ButtonIcon` / `IconButtons` | Small fixed-size icon button / full-width MUI `IconButton` |
+| `CardWithHeader`, `CardWithoutHeader`, `CardWithHeaderFormChild`, `CardWithBlueHeader`, `CardNotification` | Card variants of the main app |
+| `FilterAccordion` | Collapsible panel with a blue header bar |
+| `BaseDatatable` / `AccordionDatatable` | Data table with sorting, selection, sticky header and columns, grouped headers, row click and pagination / the same inside a `FilterAccordion` |
+| `TextLabel` / `DetailRow` | Bold field label / "label : value" row |
+| `FadeIn`, `Line`, `LoaderSkeleton` | Fade-in wrapper, horizontal rule, shimmering placeholder |
 
 ## Install
 
-Peer dependencies: `react` and `react-dom` 19.3.1+, `@mui/material` 9.5+, and
-the Emotion packages that MUI requires.
+Peer dependencies: `react` and `react-dom` 19.3.1+, `@mui/material` 9.5+, `@tanstack/react-table` 8.21+
+(used by the data table), and the Emotion packages that MUI requires.
 
 ```bash
-pnpm add @mks-ui/core @mui/material @emotion/react @emotion/styled
+pnpm add @mks-ui/core @mui/material @emotion/react @emotion/styled @tanstack/react-table
 ```
 
 ## Usage
@@ -102,7 +111,7 @@ Browse the components with the MKS theme. The sidebar has three groups:
 
 - **Introduction**: a welcome page.
 - **Foundations**: Colors, Typography, Shadow, Radius and Spacing, all read from the package tokens.
-- **Components**: one page per component with a description, live preview with code, the import line,
+- **Components**: a Button playground (switch variant, color, size and state with Controls), plus one page per component with a description, live preview with code, the import line,
   notes on behavior and on migrating from `mks_webapp`, a props table, and one story per variant.
 
 ```bash

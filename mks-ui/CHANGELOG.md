@@ -1,10 +1,25 @@
 # Changelog
 ## Unreleased
+- Add `BaseDatatable` and `AccordionDatatable`, the data table of the main app on TanStack Table v8: client and
+  server sorting, row selection, sticky header and frozen columns, grouped headers, row click and active row,
+  client and server pagination (arrows, numbered, and without a total), loading and empty states, footer rows.
+  `@tanstack/react-table` 8.21+ is now a peer dependency.
+- Add `DatatableFooter`, the pagination bar under a table, and export the `DatatableColumn`, `DatatablePagination`,
+  `SortingState` and `RowSelectionState` types.
+- Add the components of the main app that its pages use most: `ButtonDefault`, `ButtonTextBorderless`,
+  `ButtonLoading`, `ButtonIcon`, `IconButtons`, `CardWithHeader`, `CardWithoutHeader`,
+  `CardWithHeaderFormChild`, `CardWithBlueHeader`, `CardNotification`, `FilterAccordion`, `TextLabel`,
+  `DetailRow`, `FadeIn`, `Line` and `LoaderSkeleton`, each with tests, a story and a Docs page.
+- `ButtonTextBorderless` turns the text white on hover. The main app leaves it unchanged, which hides the
+  label of primary and secondary buttons.
+- `ButtonLoading` uses MUI 9's `loading` prop instead of `@mui/lab`'s `LoadingButton`.
 - Add `createMksTheme()` and `mksThemeOptions`, a copy of the main app's light MUI theme
   (palette, `BRIDigitalText` typography, 7px radius, shadows, component overrides).
 - `ButtonOutlined` without `colorType` no longer sets hover colors, matching the main app on MUI 9.
 - Add `mksBrandColors`, the 23 Tailwind brand colors of the main app.
 - Storybook previews components with the MKS theme. The light/dark toggle is removed.
+- Storybook: Button Playground story with a `variant` control, `fn()` actions, and `play` functions
+  (Interactions panel) for the button, checkbox, switch, accordion and pagination stories.
 - Storybook gets Docs pages (`@storybook/addon-docs`) with a shared template, Foundations pages
   (Colors, Typography, Shadow, Radius, Spacing) and one story per variant for every component.
 - Align with the main app toolchain: Node 24, React 19.3.1, MUI 9.5 and Next.js 16.

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CardDefault } from "./CardDefault.js";
 
 const meta = {
-  title: "Components/Card",
+  title: "Components/Card/Default",
   component: CardDefault,
   args: { children: "Konten ringkasan" },
   argTypes: {
@@ -20,6 +20,7 @@ const meta = {
       },
     },
     mks: {
+      heading: "Card: Default",
       imports: ["CardDefault"],
       sections: [
         {

@@ -39,6 +39,15 @@ export const baseButtonSx = {
   boxShadow: "none",
 } as const;
 
+/** What the webapp theme's MuiButton root override sets, for buttons that do not use baseButtonSx. */
+export const themeButtonRootSx = {
+  textTransform: "none",
+  boxShadow: "none",
+} as const;
+
+/** Padding of text-variant buttons, from the webapp theme's MuiButton text override. */
+export const TEXT_BUTTON_PADDING = "5px 15px";
+
 export const disabledButtonSx = {
   color: "rgba(0, 0, 0, 0.26)",
   boxShadow: "none",

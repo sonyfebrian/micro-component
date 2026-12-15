@@ -1,10 +1,10 @@
 "use client";
 
 import { Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/material";
-import { createSvgIcon } from "@mui/material";
 import type { ReactNode } from "react";
 import type { AccordionProps, SxProps, Theme } from "@mui/material";
 import { composeSx } from "../button/buttonStyles.js";
+import { ExpandMoreIcon } from "./icons.js";
 
 const baseAccordionSx = {
   border: "none",
@@ -22,12 +22,7 @@ const baseSummarySx = {
 } as const;
 
 const baseDetailsSx = { px: 3 } as const;
-// Same path data as @mui/icons-material ExpandMore, which the mks_webapp
-// component used. Inlined so the package does not need @mui/icons-material.
-const ExpandMoreIcon = /* @__PURE__ */ createSvgIcon(
-  <path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" />,
-  "ExpandMore",
-);
+
 
 export interface AccordionDefaultProps extends Omit<AccordionProps, "children" | "title"> {
   children?: ReactNode;

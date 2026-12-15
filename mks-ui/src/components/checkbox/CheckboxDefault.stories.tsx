@@ -1,18 +1,19 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { CheckboxDefault } from "./CheckboxDefault.js";
 
 const meta = {
   title: "Components/Checkbox",
   component: CheckboxDefault,
-  args: { slotProps: { input: { "aria-label": "Pilih" } } },
+  args: { slotProps: { input: { "aria-label": "Pilih" } }, onChange: fn() },
   argTypes: {
     checked: { control: "boolean", description: "Controlled value. Omit it to leave the checkbox uncontrolled." },
     defaultChecked: { control: "boolean" },
     disabled: { control: "boolean" },
     icon: { control: false, description: "Replaces the rounded unchecked icon." },
     checkedIcon: { control: false, description: "Replaces the rounded checked icon." },
-    onChange: { action: "changed", description: "MUI signature: `(event, checked)`." },
+    onChange: { control: false, description: "MUI signature: `(event, checked)`. Calls appear in the Actions panel." },
   },
   parameters: {
     layout: "centered",
@@ -50,7 +51,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ args, canvasElement }) => {
+    const checkbox = within(canvasElement).getByRole("checkbox", { name: "Pilih" });
+    await expect(checkbox).not.toBeChecked();
+    await userEvent.click(checkbox);
+    await expect(checkbox).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+  },
+};
 
 export const Checked: Story = {
   args: { defaultChecked: true },

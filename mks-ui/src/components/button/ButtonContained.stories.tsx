@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { ButtonContained } from "./ButtonContained.js";
 
 const meta = {
   title: "Components/Button/Contained",
   component: ButtonContained,
-  args: { children: "Simpan", colorType: "primary" },
+  args: { children: "Simpan", colorType: "primary", onClick: fn() },
   argTypes: {
     colorType: {
       control: "select",
@@ -16,7 +17,7 @@ const meta = {
     disabled: { control: "boolean", description: "Disables the button and applies the grey disabled style." },
     fullWidth: { control: "boolean", description: "Stretches the button to the width of its container." },
     size: { control: "select", options: ["small", "medium", "large"], description: "MUI button size." },
-    onClick: { action: "clicked", description: "Click handler." },
+    onClick: { control: false, description: "Click handler. Calls appear in the Actions panel." },
   },
   parameters: {
     layout: "centered",
@@ -65,7 +66,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = {};
+export const Primary: Story = {
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole("button");
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
 
 export const Secondary: Story = {
   args: { colorType: "secondary", children: "Kirim sekarang" },
@@ -73,6 +80,12 @@ export const Secondary: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true, children: "Menunggu" },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole("button");
+    await expect(button).toBeDisabled();
+    // A disabled button has pointer-events: none, so a real click cannot reach it.
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
 };
 
 export const Small: Story = {

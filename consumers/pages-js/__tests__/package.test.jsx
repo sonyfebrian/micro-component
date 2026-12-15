@@ -13,6 +13,13 @@ import {
   SwitchDefault,
   TablePaginationActions,
   createMksTheme,
+  BaseDatatable,
+  ButtonDefault,
+  CardWithHeader,
+  DetailRow,
+  FadeIn,
+  FilterAccordion,
+  TextLabel,
 } from "@mks-ui/core";
 
 describe("@mks-ui/core in a CommonJS Jest environment", () => {
@@ -20,15 +27,34 @@ describe("@mks-ui/core in a CommonJS Jest environment", () => {
     expect(require.resolve("@mks-ui/core")).toMatch(/dist[\\/]index\.cjs$/);
     const cjs = require("@mks-ui/core");
     expect(Object.keys(cjs).sort()).toEqual([
+      "AccordionDatatable",
       "AccordionDefault",
       "AlertInfo",
       "AlertWarning",
+      "BaseDatatable",
       "ButtonContained",
+      "ButtonDefault",
+      "ButtonIcon",
+      "ButtonLoading",
       "ButtonOutlined",
+      "ButtonTextBorderless",
       "CardDefault",
+      "CardNotification",
+      "CardWithBlueHeader",
+      "CardWithHeader",
+      "CardWithHeaderFormChild",
+      "CardWithoutHeader",
       "CheckboxDefault",
+      "DatatableFooter",
+      "DetailRow",
+      "FadeIn",
+      "FilterAccordion",
+      "IconButtons",
+      "Line",
+      "LoaderSkeleton",
       "SwitchDefault",
       "TablePaginationActions",
+      "TextLabel",
       "createMksTheme",
       "mksBrandColors",
       "mksThemeOptions",
@@ -73,6 +99,40 @@ describe("@mks-ui/core in a CommonJS Jest environment", () => {
     expect(theme.palette.primary.main).toBe("#00529C");
     expect(theme.typography.fontFamily).toBe("BRIDigitalText, sans-serif");
     expect(theme.components.MuiButton.styleOverrides.root).toMatchObject({ textTransform: "none" });
+  });
+
+  it("renders the second wave of components from the CommonJS build", async () => {
+    const onClick = jest.fn();
+    render(
+      <>
+        <ButtonDefault model="outline" color="#00529C" onClick={onClick}>Batal</ButtonDefault>
+        <CardWithHeader label="Data">Isi kartu</CardWithHeader>
+        <FilterAccordion title="Filter">Isi filter</FilterAccordion>
+        <TextLabel>Nama</TextLabel>
+        <DetailRow label="Kota" value="Bandung" />
+        <FadeIn data-testid="fade">Isi</FadeIn>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Batal" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Data")).toBeInTheDocument();
+    expect(screen.getByText("Isi kartu")).toBeInTheDocument();
+    expect(screen.getByText("Isi filter")).toBeVisible();
+    expect(screen.getByText("Nama").tagName).toBe("P");
+    expect(screen.getByText("Bandung")).toBeInTheDocument();
+    expect(screen.getByTestId("fade")).toBeInTheDocument();
+  });
+
+  it("renders a sortable, selectable datatable from the CommonJS build", async () => {
+    const columns = [{ accessorKey: "nama", header: "Nama" }];
+    const data = [{ id: "1", nama: "Budi" }, { id: "2", nama: "Adi" }];
+    render(<BaseDatatable columns={columns} data={data} getRowId={(row) => row.id} selectable pagination={{ type: "client" }} />);
+    await userEvent.click(screen.getByRole("columnheader", { name: "Nama" }));
+    const rows = screen.getAllByRole("row").slice(1).map((row) => row.textContent);
+    expect(rows[0]).toContain("Adi");
+    await userEvent.click(screen.getByRole("checkbox", { name: "Pilih baris 1" }));
+    expect(screen.getByRole("checkbox", { name: "Pilih baris 1" })).toBeChecked();
+    expect(screen.getByText("Menampilkan 2 dari 2 data")).toBeInTheDocument();
   });
 
   it("renders the other components from the CommonJS build", async () => {

@@ -1,6 +1,7 @@
 import { Box, Paper, TablePagination, Typography } from "@mui/material";
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
 import { TablePaginationActions } from "./TablePaginationActions.js";
 
 const meta = {
@@ -87,6 +88,15 @@ function PaginationPreview({ count = 48, disabled = false }: { count?: number; d
 
 export const Interactive: Story = {
   render: () => <PaginationPreview />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const previous = canvas.getByRole("button", { name: "Halaman Sebelumnya" });
+    await expect(previous).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Halaman Berikutnya" }));
+    await expect(canvas.getByText("Page 2 of 6")).toBeInTheDocument();
+    await userEvent.click(previous);
+    await expect(canvas.getByText("Page 1 of 6")).toBeInTheDocument();
+  },
 };
 
 export const Disabled: Story = {

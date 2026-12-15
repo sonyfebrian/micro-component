@@ -44,9 +44,30 @@ system for `mks_webapp`. It was aligned with the webapp toolchain on 2026-12-14.
   the Icons foundation page (needs a decision on shipping the 63 generic webapp icons in the package,
   given the 60 KB dist cap and the business-term audit), the version dropdown (needs per-version deploys),
   and the remaining webapp atoms and presentational molecules.
+- Button Playground story (`Components/Button/Playground`) switches between `ButtonContained` and
+  `ButtonOutlined` with a `variant` control. A single `Button` component with a `variant` prop was not
+  built: it needs the other webapp button variants first and an API decision.
+- Phase 2 (2026-12-14): ported `ButtonDefault` (134 webapp files), `FilterAccordion` (49), `TextLabel` (38),
+  `FadeIn` (67), `CardWithHeader` (20), `DetailRow`, `IconButtons`, `CardWithoutHeader`,
+  `CardWithHeaderFormChild`, `ButtonTextBorderless`, `ButtonLoading`, `ButtonIcon`, `CardNotification`,
+  `CardWithBlueHeader`, `Line`, `LoaderSkeleton`, chosen by how many webapp files use them.
+- Webapp findings on MUI 9: `CardWithHeader` ignores `textColor` and the 20px title (system props on
+  `Typography` are gone), `ButtonTextBorderless` hides its label on hover, and `ButtonDefault` loses its
+  full width when a `className` is passed. The package reproduces the first and third as the webapp renders
+  them, and fixes the second (white hover text). Worth fixing in the webapp too.
+- The webapp's `node_modules` was missing on 2026-12-14, so `tools/compare-webapp-theme.mjs` could not run
+  after Phase 2. Run `pnpm install` in `mks_webapp` and rerun it.
+- Table (2026-12-14): `BaseDatatable` and `AccordionDatatable` with the story list the user asked for (Basic,
+  Kolom & Custom Cell, Sorting client/server, Sticky Header & Freeze Column, Grouped Header, Selection, Row Click
+  & Active Row, four pagination stories, Loading, Empty State, Baris Footer; accordion: Default, Dengan Pagination,
+  Dengan Selection, Dengan Sorting, Loading State, Empty State). Uses `@tanstack/react-table` as a peer dependency.
+  Open: wrapper in the webapp to map its v7-shaped columns, sub-rows and divider rows, watermark.
 - Component Docs pages describe behavior and migration only. Usage guidelines (when to use which
   variant) need input from the design team.
-- Not ported: `filter-accordion*`, other card variants, button variants
+- Not ported (Phase 2 leftovers): `navbar/default` and `navbar/scrollable` (11 webapp files, built on
+  `@mui/lab` tabs), `OtpInput` (2 files, needs its `globals.css` styles), `ChipsDefault` (`@mui/lab`),
+  `ButtonHover`, and the dead code listed in `CLAUDE.md`.
+- Not ported (earlier list): `filter-accordion*`, other card variants, button variants
   (`default`, `hover`, `text-only`, ...), and the `Paper` `backgroundImage: none`
   theme override.
 - The browser check does not cover accordion, alert, card, checkbox or switch.

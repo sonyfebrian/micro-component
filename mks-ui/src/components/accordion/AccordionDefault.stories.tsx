@@ -1,9 +1,10 @@
 import { Typography } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AccordionDefault } from "./AccordionDefault.js";
 
 const meta = {
-  title: "Components/Accordion",
+  title: "Components/Accordion/Default",
   component: AccordionDefault,
   args: {
     title: "Informasi",
@@ -35,6 +36,7 @@ const meta = {
       },
     },
     mks: {
+      heading: "Accordion: Default",
       imports: ["AccordionDefault"],
       sections: [
         {
@@ -62,7 +64,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const content = canvas.getByText("Konten dapat ditampilkan atau disembunyikan oleh pengguna.");
+    await expect(content).not.toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Informasi" }));
+    await waitFor(() => expect(content).toBeVisible());
+  },
+};
 
 export const Expanded: Story = {
   args: { defaultExpanded: true },
